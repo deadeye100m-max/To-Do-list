@@ -1,0 +1,136 @@
+// HTML CODE
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+    <h1 id="heading">🎯TASK MANAGER  </h1>
+    
+    <section class="task_add">
+        <input type="text" name="" id="task" placeholder="Add a new adventure">
+       
+       
+        <button type="submit" id="btn_s">+Add Task</button>
+        
+    </section>
+    
+    <section class="task_show">
+        <h2 id="task_num"> </h2>  
+         <ul id="show_task">
+            <li class="li"> Todya -Tasks </li> 
+         </ul>
+    </section>
+    <script src="practice.js"></script>
+</body>
+</html>
+
+// CSS CODE
+
+*{
+  padding: 5px;
+  margin: 5px;
+  background-color: whitesmoke;
+  
+}
+h1{
+  align-items: center;
+  border: 4px;
+  text-align: center;
+  color: darkblue;
+  
+}
+
+#show_task{
+  border-radius: 10px;
+}
+
+#task, #btn_s{
+  border: 2px dashed skyblue;
+  border-radius: 20px;
+}
+#btn_s{
+  background-color: #00246B;
+  color: white;
+}
+.li{
+  margin: 20px;
+  border: 1px solid white;
+  background-color: white;
+  border-radius: 5px;
+  width: 300px;
+}
+.li:hover{
+  background-color: lightgreen;
+  
+}
+
+.editbtn{
+  border: deepskyblue;
+  border-radius: 5px;
+  background-color: deepskyblue;
+}
+
+.deletebtn{
+  border: red;
+  border-radius: 5px;
+  background-color: red;
+  
+}
+
+
+//JAVA SCRIPT 
+let btn = document.querySelector("#btn_s");
+let active_task = document.querySelector("#task_num");
+let list = document.querySelector("#show_task");
+let task = document.querySelector("#task");
+btn.addEventListener('click', () =>{
+   
+  let li = document.createElement('li');
+  
+  let checkbox = document.createElement('input');
+  
+  checkbox.type = 'checkbox';
+  
+  let span_task_txt = document.createElement('span');
+  
+  span_task_txt.innerText = task.value;
+  
+  //edit btn
+  let editbtn = document.createElement('button');
+  editbtn.innerText = "✏️";
+  
+  editbtn.addEventListener('click',() =>{
+    let newtask = prompt("Update the task: ", span_task_txt.innerText);
+    span_task_txt.innerText = newtask;
+  });
+  
+  //delete btn
+  let deletebtn = document.createElement('button');
+  deletebtn.innerText = "🗑️";
+  
+  deletebtn.addEventListener('click',() =>{
+    li.remove();
+  });
+  //class-list btn
+  li.classList.add('li');
+  editbtn.classList.add('editbtn');
+  deletebtn.classList.add('deletebtn');
+  
+  list.appendChild(li);
+  li.appendChild(checkbox);
+  li.appendChild(span_task_txt);
+  li.appendChild(editbtn);
+  li.appendChild(deletebtn);
+  
+  
+  active_task.innerText  = "💻Task-active";
+  
+  task.value = "";
+  
+});
